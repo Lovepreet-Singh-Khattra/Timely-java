@@ -2,7 +2,10 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
+import java.util.stream.Collectors;
 
 public class TaskService {
 
@@ -179,6 +182,90 @@ public class TaskService {
             System.out.println(e.getMessage());
         }
     }
+
+    public void showCompletedTasks(int userId) {
+
+        List<Task> tasks = getUserTasks(userId);
+
+        List<String> completedTasks = tasks.stream()
+                .filter(task -> "Completed".equalsIgnoreCase(task.getStatus()))
+                .map(task -> "ID: " + task.getId()
+                        + "\nTitle: " + task.getTitle()
+                        + "\nDescription: " + task.getDescription()
+                        + "\nStatus: " + task.getStatus()
+                        + "\n----------------------")
+                .collect(Collectors.toList());
+
+        System.out.println("\n----- COMPLETED TASKS -----");
+
+        if (completedTasks.isEmpty()) {
+            System.out.println("No completed tasks found.");
+            return;
+        }
+
+        completedTasks.forEach(details -> System.out.println(details));
+    }
+
+    public void showPendingTasks(int userId) {
+
+        List<Task> tasks = getUserTasks(userId);
+
+        List<String> pendingTasks = tasks.stream()
+                .filter(task -> "Pending".equalsIgnoreCase(task.getStatus()))
+                .map(task -> "ID: " + task.getId()
+                        + "\nTitle: " + task.getTitle()
+                        + "\nDescription: " + task.getDescription()
+                        + "\nStatus: " + task.getStatus()
+                        + "\n----------------------")
+                .collect(Collectors.toList());
+
+        System.out.println("\n----- PENDING TASKS -----");
+
+        if (pendingTasks.isEmpty()) {
+            System.out.println("No pending tasks found.");
+            return;
+        }
+
+        pendingTasks.forEach(details -> System.out.println(details));
+    }
+
+    private List<Task> getUserTasks(int userId) {
+
+        List<Task> tasks = new ArrayList<>();
+
+        String sql = "SELECT id, title, description, status FROM tasks WHERE user_id=?";
+
+        Connection conn = DBConnection.getConnection();
+
+        if (conn == null) {
+            return tasks;
+        }
+
+        try (Connection c = conn;
+            PreparedStatement ps = c.prepareStatement(sql)) {
+
+            ps.setInt(1, userId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+
+                    tasks.add(new Task(
+                            rs.getInt("id"),
+                            rs.getString("title"),
+                            rs.getString("description"),
+                            rs.getString("status")
+                    ));
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
+        return tasks;
+    }
+
 
     public void showDashboard(int userId) {
 

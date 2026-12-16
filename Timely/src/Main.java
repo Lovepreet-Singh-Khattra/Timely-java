@@ -52,28 +52,33 @@ public class Main {
             System.out.println("\n========== TIMELY DASHBOARD ==========");
             System.out.println("Welcome, " + user.getName());
 
+            
             System.out.println("\n1. Dashboard");
             System.out.println("2. Add Task");
             System.out.println("3. View All Tasks");
             System.out.println("4. Update Task");
             System.out.println("5. Delete Task");
             System.out.println("6. Mark Task as Completed");
-            System.out.println("7. Add Habit");
-            System.out.println("8. View Habits");
-            System.out.println("9. Mark Habit Completed Today");
-            System.out.println("10. Show Habits Completed Today");
-            System.out.println("11. Add Daily Note");
-            System.out.println("12. View Daily Notes");
-            System.out.println("13. Update Daily Note");
-            System.out.println("14. Delete Daily Note");
-            System.out.println("15. Daily Motivation");
-            System.out.println("16. View Profile");
-            System.out.println("17. Update Profile");
-            System.out.println("18. Logout");
+            System.out.println("7. Show Completed Tasks");
+            System.out.println("8. Show Pending Tasks");
+            System.out.println("9. Add Habit");
+            System.out.println("10. View Habits");
+            System.out.println("11. Mark Habit Completed Today");
+            System.out.println("12. Show Habits Completed Today");
+            System.out.println("13. Add Daily Note");
+            System.out.println("14. View Daily Notes");
+            System.out.println("15. Update Daily Note");
+            System.out.println("16. Delete Daily Note");
+            System.out.println("17. Daily Motivation");
+            System.out.println("18. View Profile");
+            System.out.println("19. Update Profile");
+            System.out.println("20. Logout");
+
 
             System.out.print("\nEnter choice: ");
             int choice = readNumber();
 
+            
             switch (choice) {
 
                 case 1:
@@ -101,56 +106,65 @@ public class Main {
                     break;
 
                 case 7:
-                    habitService.addHabit(user.getId());
+                    taskService.showCompletedTasks(user.getId());
                     break;
 
                 case 8:
-                    habitService.viewHabits(user.getId());
+                    taskService.showPendingTasks(user.getId());
                     break;
 
                 case 9:
-                    habitService.markCompletedToday(user.getId());
+                    habitService.addHabit(user.getId());
                     break;
 
                 case 10:
-                    habitService.showCompletedToday(user.getId());
+                    habitService.viewHabits(user.getId());
                     break;
 
                 case 11:
-                    noteService.addNote(user.getId());
+                    habitService.markCompletedToday(user.getId());
                     break;
 
                 case 12:
-                    noteService.viewNotes(user.getId());
+                    habitService.showCompletedToday(user.getId());
                     break;
 
                 case 13:
-                    noteService.updateNote(user.getId());
+                    noteService.addNote(user.getId());
                     break;
 
                 case 14:
-                    noteService.deleteNote(user.getId());
+                    noteService.viewNotes(user.getId());
                     break;
 
                 case 15:
-                    showMotivation();
+                    noteService.updateNote(user.getId());
                     break;
 
                 case 16:
-                    userService.viewProfile(user);
+                    noteService.deleteNote(user.getId());
                     break;
 
                 case 17:
-                    userService.updateProfile(user);
+                    showMotivation();
                     break;
 
                 case 18:
+                    userService.viewProfile(user);
+                    break;
+
+                case 19:
+                    userService.updateProfile(user);
+                    break;
+
+                case 20:
                     System.out.println("Logged out successfully!");
                     return;
 
                 default:
                     System.out.println("Invalid choice.");
             }
+
         }
     }
 
