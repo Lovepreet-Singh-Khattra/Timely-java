@@ -11,10 +11,20 @@ public class UserService {
     public User login() {
 
         System.out.print("Enter email: ");
-        String email = sc.nextLine();
+        String email = sc.nextLine().trim();
 
         System.out.print("Enter password: ");
         String password = sc.nextLine();
+
+        if (email.isEmpty() || password.isEmpty()) {
+            System.out.println("Email and password cannot be empty.");
+            return null;
+        }
+
+        if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+            System.out.println("Please enter a valid email address.");
+            return null;
+        }
 
         Connection conn = DBConnection.getConnection();
 
@@ -25,7 +35,7 @@ public class UserService {
         String sql = "SELECT * FROM users WHERE email=? AND password=?";
 
         try (Connection c = conn;
-             PreparedStatement ps = c.prepareStatement(sql)) {
+            PreparedStatement ps = c.prepareStatement(sql)) {
 
             ps.setString(1, email);
             ps.setString(2, password);
@@ -55,13 +65,28 @@ public class UserService {
     public void register() {
 
         System.out.print("Enter name: ");
-        String name = sc.nextLine();
+        String name = sc.nextLine().trim();
 
         System.out.print("Enter email: ");
-        String email = sc.nextLine();
+        String email = sc.nextLine().trim();
 
         System.out.print("Enter password: ");
         String password = sc.nextLine();
+
+        if (name.isEmpty()) {
+            System.out.println("Name cannot be empty.");
+            return;
+        }
+
+        if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+            System.out.println("Please enter a valid email address.");
+            return;
+        }
+
+        if (password.length() < 8) {
+            System.out.println("Password must be at least 8 characters long.");
+            return;
+        }
 
         Connection conn = DBConnection.getConnection();
 
@@ -73,7 +98,7 @@ public class UserService {
             "INSERT INTO users(name, email, password) VALUES(?,?,?)";
 
         try (Connection c = conn;
-             PreparedStatement ps = c.prepareStatement(sql)) {
+            PreparedStatement ps = c.prepareStatement(sql)) {
 
             ps.setString(1, name);
             ps.setString(2, email);
@@ -98,10 +123,20 @@ public class UserService {
     public void updateProfile(User user) {
 
         System.out.print("Enter new name: ");
-        String name = sc.nextLine();
+        String name = sc.nextLine().trim();
 
         System.out.print("Enter new email: ");
-        String email = sc.nextLine();
+        String email = sc.nextLine().trim();
+
+        if (name.isEmpty()) {
+            System.out.println("Name cannot be empty.");
+            return;
+        }
+
+        if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+            System.out.println("Please enter a valid email address.");
+            return;
+        }
 
         String sql = "UPDATE users SET name=?, email=? WHERE id=?";
 
